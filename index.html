@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CorkYard</title>
-<meta name="claude:search" content="A full website for CorkYard, a maker of recycled wine cork products made by hand in New York. Visitors browse and filter the shop, pick sizes, add to a cart and check out, estimate cork granules for a project with a calculator, read how the cork is made and request a wholesale quote. Deep wine-red and cork-tan design with drawn product illustrations, like a modern e-commerce storefront.">
+<title>CorkYard | Recycled wine cork products made in New York</title>
 <meta name="description" content="CorkYard turns used wine corks into granules, landscape timbers, swing mats, yoga mats, carving blocks and stoppers, made by hand in New York.">
+<link rel="canonical" href="https://geordan3.github.io/corkyard/">
+<meta name="theme-color" content="#2d0915">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CorkYard">
+<meta property="og:title" content="CorkYard: recycled wine cork products made in New York">
+<meta property="og:description" content="Cork granules, landscape timbers, swing mats, yoga mats, carving blocks and stoppers, made by hand from used wine corks.">
+<meta property="og:url" content="https://geordan3.github.io/corkyard/">
+<meta property="og:image" content="https://geordan3.github.io/corkyard/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"CorkYard","url":"https://geordan3.github.io/corkyard/","logo":"https://geordan3.github.io/corkyard/icon-512.png","description":"Recycled wine cork products made by hand in New York."},{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Cork Landscape Timber","image":"https://geordan3.github.io/corkyard/img/render-timber.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"70.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Cork Granules","image":"https://geordan3.github.io/corkyard/img/granules.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"40.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Bulk Cork Granules","image":"https://geordan3.github.io/corkyard/img/granules.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"480.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Cork Craft Granules","image":"https://geordan3.github.io/corkyard/img/granules.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"82.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":5,"item":{"@type":"Product","name":"High-Density Cork Carving Block","image":"https://geordan3.github.io/corkyard/img/render-carving-block.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"277.20","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Cork Swing Mat","image":"https://geordan3.github.io/corkyard/img/render-swing-mat.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"140.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Cork Yoga Mat","image":"https://geordan3.github.io/corkyard/img/render-yoga-mat.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"70.00","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}},{"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Straight Cork Stoppers","image":"https://geordan3.github.io/corkyard/img/stoppers.jpg","brand":{"@type":"Brand","name":"CorkYard"},"material":"Recycled wine cork","offers":{"@type":"Offer","price":"15.99","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://geordan3.github.io/corkyard/#shop"}}}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -51,7 +65,8 @@ nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
 nav a{text-decoration:none;opacity:.88}nav a:hover{opacity:1;text-decoration:underline}
 .cartbtn{background:var(--cork);color:var(--wine2);min-height:44px}
 .cartbtn b{background:var(--wine2);color:#fff;border-radius:99px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
-@media(max-width:820px){nav{display:none}.cartbtn{margin-left:auto}}
+.menubtn{display:none;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5);min-height:44px;padding:0 16px}
+@media(max-width:820px){.menubtn{display:inline-flex;margin-left:auto}nav{display:none;position:absolute;top:68px;left:0;right:0;background:var(--wine2);flex-direction:column;gap:0;padding:8px max(5vw,16px) 18px;box-shadow:0 20px 30px rgba(0,0,0,.35)}nav.on{display:flex}nav a{padding:14px 0;font-size:18px;border-bottom:1px solid #4a2030;opacity:1}}
 
 /* hero */
 .hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
@@ -202,7 +217,8 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="3" width="20" height="28" rx="5" fill="url(#spk)"/><ellipse cx="17" cy="5" rx="10" ry="3" fill="#e8c79e"/><path d="M7 24h20" stroke="#4a1023" stroke-width="2.5"/></svg>
    CorkYard
   </a>
-  <nav aria-label="Main">
+  <button class="menubtn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+  <nav aria-label="Main" id="mainNav">
    <a href="#shop">Shop</a><a href="#calculator">Calculator</a><a href="#process">How it's made</a><a href="#wholesale">Wholesale</a><a href="#faq">FAQ</a>
   </nav>
   <button class="cartbtn" id="cartOpen" aria-label="Open cart">Cart <b id="count">0</b></button>
@@ -219,7 +235,7 @@ body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
    <div class="facts"><span>100% recycled wine cork</span><span>Made by hand in New York</span></div>
   </div>
   <figure class="shot">
-   <img class="main" src="img/used-corks.jpg" width="1600" height="1067" alt="A pile of used wine corks">
+   <img class="main" src="img/used-corks.jpg" width="1600" height="1067" alt="A pile of used wine corks" fetchpriority="high">
    <figure class="inset"><img src="img/granules.jpg" width="1000" height="1000" alt="Ground cork granules"><figcaption>Ground into granules</figcaption></figure>
   </figure>
  </div>
@@ -460,9 +476,12 @@ $('qf').addEventListener('submit',e=>{e.preventDefault();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sum').textContent);toast('Request copied')}catch(e){toast('Select the text to copy it')}};
 
 $('yr').textContent=new Date().getFullYear();
+const mb=$('menuBtn'),mn=$('mainNav'),menu=o=>{mn.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'};
+mb.onclick=()=>menu(!mn.classList.contains('on'));mn.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 render();drawCart();calc();
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
 </body>
 </html>
