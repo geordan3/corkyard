@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CorkYard</title>
+<meta name="claude:search" content="A full website for CorkYard, a maker of recycled wine cork products made by hand in New York. Visitors browse and filter the shop, pick sizes, add to a cart and check out, estimate cork granules for a project with a calculator, read how the cork is made and request a wholesale quote. Deep wine-red and cork-tan design with drawn product illustrations, like a modern e-commerce storefront.">
+<meta name="description" content="CorkYard turns used wine corks into granules, landscape timbers, swing mats, yoga mats, carving blocks and stoppers, made by hand in New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170910);
+--ink:light-dark(#22110f,#f5ebe3);
+--soft:light-dark(#6b5650,#c9b5ab);
+--wine:#4a1023;--wine2:#2d0915;
+--cork:#c9925a;--corkd:#8f5f33;--corkl:#e8c79e;
+--acc:#ff5b3a;
+--card:light-dark(#f7f1ec,#241119);
+--line:light-dark(#e8ddd5,#3a1e28);
+--field:light-dark(#fff,#1d0d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,5.6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:800}
+h3{font-size:20px}
+p{margin:0 0 1em}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+button,.btn{font:600 16px Inter,sans-serif;border:0;border-radius:999px;min-height:46px;padding:0 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-a{background:var(--acc);color:#fff}
+.btn-a:hover{background:#e9431f}
+.btn-g{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:10px 14px;width:100%}
+textarea{min-height:110px;resize:vertical}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--wine2);color:#fff;padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px Syne,sans-serif;text-decoration:none}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+nav a{text-decoration:none;opacity:.88}nav a:hover{opacity:1;text-decoration:underline}
+.cartbtn{background:var(--cork);color:var(--wine2);min-height:44px}
+.cartbtn b{background:var(--wine2);color:#fff;border-radius:99px;font-size:13px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+@media(max-width:820px){nav{display:none}.cartbtn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--wine);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
+.hero p{color:#f0d9cc;font-size:18px;max-width:48ch}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;color:var(--corkl);font-weight:600;font-size:15px}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:2px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:340px}}
+
+/* categories */
+.cats{background:var(--cork);color:var(--wine2);padding-block:22px}
+.cats .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cats strong{margin-right:8px}
+.chip{background:rgba(45,9,21,.08);color:inherit;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--wine2);color:#fff}
+
+/* shop */
+.shophead{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools input{width:240px}.tools select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.art{background:linear-gradient(160deg,#5a1529,#2d0915);aspect-ratio:10/7;display:grid;place-items:center}
+.art svg{width:88%;height:auto}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0}
+.price{font:700 22px Inter,sans-serif}
+.price small{font-size:14px;color:var(--soft);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#efe1d4,#3a1e28)}
+.tag.f{background:light-dark(#ffe1d9,#4d1b14);color:light-dark(#a3290f,#ffb3a1)}
+.card p{color:var(--soft);font-size:15px;margin:0}
+.buy{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px;margin-top:auto}.buy select,.buy>span{grid-column:1/-1}
+
+details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:32px}
+details div{font-size:15px;color:var(--soft);padding-top:6px}
+.warn{font-size:14px;border-left:3px solid var(--acc);padding-left:10px;color:var(--ink)!important}
+.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
+
+/* calculator */
+.calc{background:var(--wine2);color:#fff}
+.calc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.calc .lede{color:#e6cfc3}
+.calc input,.calc select{background:#1c060e;color:#fff;border-color:#5b2a3a}
+.cin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.cin .full{grid-column:1/-1}
+.out{background:#3d0d1d;border-radius:22px;padding:clamp(20px,3vw,34px)}
+.big{font:800 clamp(44px,6vw,72px)/1 Syne,sans-serif;color:var(--corkl)}
+.big small{font:600 18px Inter,sans-serif;color:#e6cfc3;margin-left:8px}
+.opts{display:grid;gap:12px;margin:24px 0 10px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;background:#2d0915;border-radius:14px;padding:14px 16px}
+.opt.best{box-shadow:inset 0 0 0 2px var(--acc)}
+.opt b{font-size:17px}.opt span{color:#e6cfc3;font-size:14px}
+.opt .c{font:700 20px Inter;text-align:right}
+.bar{height:8px;border-radius:9px;background:#5b2a3a;grid-column:1/-1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cork);border-radius:9px}
+.note{font-size:14px;color:#cdb3a8}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:32px;counter-reset:s}
+.step{position:relative;padding-top:86px}
+.step svg{position:absolute;top:0;left:0;width:70px;height:70px}
+.step h3{font-size:21px}
+.step p{color:var(--soft);font-size:15px}
+.step:not(:last-child)::after{content:"";position:absolute;top:34px;left:84px;right:-10px;height:3px;background:repeating-linear-gradient(90deg,var(--cork) 0 10px,transparent 10px 18px)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.step::after{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px;border-top:3px solid var(--wine);padding-top:26px}
+:root[data-theme=dark] .stat{border-color:var(--cork)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .stat{border-color:var(--cork)}}
+.stat b{display:block;font:800 clamp(30px,4vw,44px)/1.1 Syne,sans-serif;color:var(--acc)}
+.stat span{color:var(--soft);font-size:15px}
+@media(max-width:620px){.stat{grid-template-columns:1fr}}
+
+/* wholesale */
+.whole{background:var(--card)}
+.whole .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.ship{display:grid;gap:14px}
+.ship div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.ship i{width:44px;height:44px;border-radius:12px;background:var(--wine);color:#fff;display:grid;place-items:center;font:800 18px Syne;font-style:normal}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--bg);border-radius:22px;padding:clamp(18px,3vw,30px)}
+form .full{grid-column:1/-1}
+.sent{grid-column:1/-1;background:light-dark(#fff3ee,#2c1219);border-radius:14px;padding:16px;display:none}
+.sent pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,monospace;margin:10px 0}
+@media(max-width:820px){.calc .wrap,.whole .wrap{grid-template-columns:1fr}}
+@media(max-width:480px){form,.cin{grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin-top:24px}
+.faq details{border-bottom:1.5px solid var(--line);padding:14px 0}
+.faq summary{font-size:17px}
+@media(max-width:720px){.faq{grid-template-columns:1fr}}
+
+footer{background:var(--wine2);color:#e6cfc3}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:16px;font-family:Inter;font-weight:700}
+footer a{display:block;text-decoration:none;padding:4px 0}footer a:hover{color:#fff}
+.legal{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid #4a2030;font-size:14px}
+@media(max-width:720px){footer .wrap{grid-template-columns:1fr 1fr}}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,4,10,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+body.open .scrim{opacity:1;pointer-events:auto}body.open .drawer{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1.5px solid var(--line)}
+.dh h2{font-size:26px;margin:0}
+.x{background:var(--card);color:var(--ink);width:44px;padding:0;font-size:22px}
+.items{flex:1;overflow-y:auto;padding:8px 20px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .mini{width:64px;height:48px;border-radius:10px;background:var(--wine2);display:grid;place-items:center}
+.it .mini svg{width:56px}
+.it b{display:block;font-size:15px}.it span{font-size:13px;color:var(--soft)}
+.q{display:flex;align-items:center;gap:4px}
+.q button{min-height:36px;width:36px;padding:0;background:var(--card);color:var(--ink);font-size:18px}
+.q output{min-width:24px;text-align:center;font-weight:600}
+.df{padding:18px 20px;border-top:1.5px solid var(--line);display:grid;gap:10px}
+.df .tot{display:flex;justify-content:space-between;font:700 20px Inter}
+.df p{font-size:14px;color:var(--soft);margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--wine2);color:#fff;padding:12px 20px;border-radius:99px;font-weight:600;z-index:50;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+.sample{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <pattern id="spk" width="14" height="14" patternUnits="userSpaceOnUse">
+   <rect width="14" height="14" fill="#c9925a"/>
+   <circle cx="3" cy="4" r="1.3" fill="#8f5f33"/><circle cx="10" cy="2" r=".9" fill="#a8723f"/>
+   <circle cx="8" cy="9" r="1.5" fill="#8f5f33"/><circle cx="2" cy="11" r=".8" fill="#e8c79e"/>
+   <circle cx="12" cy="12" r="1" fill="#a8723f"/><circle cx="6" cy="6" r=".7" fill="#e8c79e"/>
+  </pattern>
+  <pattern id="spkd" width="14" height="14" patternUnits="userSpaceOnUse">
+   <rect width="14" height="14" fill="#9c6a3b"/>
+   <circle cx="3" cy="4" r="1.3" fill="#6e4524"/><circle cx="8" cy="9" r="1.5" fill="#6e4524"/><circle cx="12" cy="12" r="1" fill="#c9925a"/>
+  </pattern>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b1a33"/><stop offset="1" stop-color="#4a1023"/></linearGradient>
+ </defs>
+</svg>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="CorkYard home">
+   <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="7" y="3" width="20" height="28" rx="5" fill="url(#spk)"/><ellipse cx="17" cy="5" rx="10" ry="3" fill="#e8c79e"/><path d="M7 24h20" stroke="#4a1023" stroke-width="2.5"/></svg>
+   CorkYard
+  </a>
+  <nav aria-label="Main">
+   <a href="#shop">Shop</a><a href="#calculator">Calculator</a><a href="#process">How it's made</a><a href="#wholesale">Wholesale</a><a href="#faq">FAQ</a>
+  </nav>
+  <button class="cartbtn" id="cartOpen" aria-label="Open cart">Cart <b id="count">0</b></button>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Used wine corks, made into something useful</h1>
+   <p>We collect corks from wineries and restaurants, grind and sort them, and mold them by hand in New York into granules, timbers, mats, blocks and stoppers.</p>
+   <div class="ctas"><a class="btn btn-a" href="#shop">Shop cork products</a><a class="btn btn-g" href="#wholesale">Wholesale and bulk</a></div>
+   <div class="facts"><span>100% recycled wine cork</span><span>Made by hand in New York</span><span>No tire rubber</span></div>
+  </div>
+  <svg viewBox="0 0 560 420" role="img" aria-label="Illustration of wine corks tumbling into a pile of cork granules beside a cork landscape timber and a rolled yoga mat">
+   <rect width="560" height="420" fill="url(#sky)" rx="28"/>
+   <circle cx="430" cy="90" r="60" fill="#7a2540" opacity=".6"/>
+   <circle cx="120" cy="70" r="34" fill="#7a2540" opacity=".45"/>
+   <!-- floor -->
+   <path d="M0 320 Q280 290 560 320 V420 H0Z" fill="#2d0915"/>
+   <!-- shadows -->
+   <ellipse cx="280" cy="350" rx="170" ry="18" fill="#1b050c" opacity=".7"/>
+   <ellipse cx="470" cy="345" rx="70" ry="10" fill="#1b050c" opacity=".7"/>
+   <!-- timber -->
+   <g transform="translate(40 300) rotate(-4)">
+    <rect width="200" height="40" rx="8" fill="url(#spk)"/>
+    <rect width="200" height="12" rx="6" fill="#e8c79e" opacity=".55"/>
+    <rect y="30" width="200" height="10" rx="5" fill="#6e4524" opacity=".5"/>
+   </g>
+   <!-- granule pile -->
+   <path d="M170 352 Q285 190 400 352Z" fill="url(#spk)"/>
+   <path d="M285 220 Q330 270 400 352 L340 352 Q320 290 285 220Z" fill="#6e4524" opacity=".45"/>
+   <path d="M200 340 Q260 250 285 220 Q250 270 235 345Z" fill="#e8c79e" opacity=".4"/>
+   <g id="dots" fill="#c9925a"></g>
+   <!-- falling corks -->
+   <g>
+    <g transform="translate(250 60) rotate(28)"><rect width="34" height="78" rx="12" fill="url(#spk)"/><ellipse cx="17" cy="4" rx="17" ry="6" fill="#e8c79e"/><rect x="4" y="34" width="26" height="10" fill="#7a2540" opacity=".7"/></g>
+    <g transform="translate(330 110) rotate(-22)"><rect width="30" height="70" rx="11" fill="url(#spk)"/><ellipse cx="15" cy="4" rx="15" ry="5" fill="#e8c79e"/></g>
+    <g transform="translate(190 140) rotate(64)"><rect width="28" height="64" rx="10" fill="url(#spkd)"/><ellipse cx="14" cy="4" rx="14" ry="5" fill="#c9925a"/></g>
+    <g transform="translate(300 20) rotate(-70)"><rect width="24" height="56" rx="9" fill="url(#spk)"/><ellipse cx="12" cy="4" rx="12" ry="4" fill="#e8c79e"/></g>
+   </g>
+   <!-- rolled yoga mat -->
+   <g transform="translate(410 250)">
+    <rect x="0" y="20" width="120" height="76" rx="10" fill="url(#spk)"/>
+    <ellipse cx="120" cy="58" rx="20" ry="38" fill="#e8c79e"/>
+    <ellipse cx="120" cy="58" rx="14" ry="27" fill="none" stroke="#8f5f33" stroke-width="3"/>
+    <ellipse cx="120" cy="58" rx="7" ry="14" fill="none" stroke="#8f5f33" stroke-width="3"/>
+    <rect x="0" y="80" width="120" height="16" rx="8" fill="#6e4524" opacity=".45"/>
+    <rect x="30" y="18" width="10" height="80" fill="#ff5b3a"/>
+   </g>
+   <text x="70" y="396" fill="#e8c79e" font-family="Inter" font-size="15" font-weight="600">Landscape timber</text>
+   <text x="236" y="396" fill="#e8c79e" font-family="Inter" font-size="15" font-weight="600">Granules</text>
+   <text x="425" y="396" fill="#e8c79e" font-family="Inter" font-size="15" font-weight="600">Yoga mat</text>
+  </svg>
+ </div>
+</section>
+
+<div class="cats band" style="padding-block:18px">
+ <div class="wrap" id="cats" role="group" aria-label="Filter by use"><strong>Shop by use</strong></div>
+</div>
+
+<section class="band" id="shop">
+ <div class="wrap">
+  <div class="shophead">
+   <div><h2>Shop</h2><p class="lede" style="margin:0">Every piece is natural cork, so color and grain vary from batch to batch.</p></div>
+   <div class="tools">
+    <input id="q" type="search" placeholder="Search products" aria-label="Search products">
+    <select id="sort" aria-label="Sort">
+     <option value="f">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option>
+    </select>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="calc band" id="calculator">
+ <div class="wrap">
+  <div>
+   <h2>How much cork do you need?</h2>
+   <p class="lede">Enter your project size and we'll estimate the granules and the cheapest way to buy them.</p>
+   <div class="cin">
+    <label>Length (ft)<input id="cl" type="number" min="0" step="0.5" value="12" inputmode="decimal"></label>
+    <label>Width (ft)<input id="cw" type="number" min="0" step="0.5" value="10" inputmode="decimal"></label>
+    <label>Depth (in)<input id="cd" type="number" min="0" step="0.25" value="2" inputmode="decimal"></label>
+    <label>Grain size<select id="cg"><option>2-5 mm</option><option>1-2 mm</option></select></label>
+    <label class="full">Extra for settling and waste<select id="cx"><option value="0">None</option><option value="0.1" selected>10%</option><option value="0.2">20%</option></select></label>
+   </div>
+   <p class="note" style="margin-top:18px">Estimates use about 10 lb of granules per cubic foot. Weight per cubic foot varies a little with grain packing. Cork granules are not rated as fall-height safety surfacing.</p>
+  </div>
+  <div class="out" aria-live="polite">
+   <div class="big" id="vol">0</div>
+   <div id="wt" style="color:#e6cfc3;margin-top:6px"></div>
+   <div class="opts" id="opts"></div>
+   <button class="btn-a" id="calcAdd" style="width:100%">Add best option to cart</button>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="process">
+ <div class="wrap">
+  <h2>From the bottle to your project</h2>
+  <p class="lede">Corks that would end up in the trash get a second life. Every product starts the same way.</p>
+  <div class="steps" id="steps"></div>
+  <div class="stat">
+   <div><b>100%</b><span>recycled wine cork in our granules</span></div>
+   <div><b>0 lb</b><span>tire rubber in our landscape timbers</span></div>
+   <div><b>2 days</b><span>for a freight quote, in business days</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="whole band" id="wholesale">
+ <div class="wrap">
+  <div>
+   <h2>Wholesale and bulk</h2>
+   <p class="lede">Granules by the supersack or the truckload, custom blocks and stoppers in volume.</p>
+   <div class="who"><span class="tag">Manufacturers</span><span class="tag">Landscapers</span><span class="tag">Turf installers</span><span class="tag">Surfacing contractors</span><span class="tag">Distributors</span><span class="tag">Wineries</span></div>
+   <div class="ship">
+    <div><i>1</i><p><b>Order or request a quote.</b> Buy supersacks online, or send us the form for truckload and custom orders.</p></div>
+    <div><i>2</i><p><b>We quote freight.</b> Large items ship by pallet freight. We email a freight quote within 2 business days.</p></div>
+    <div><i>3</i><p><b>You approve, we ship.</b> Your order ships once you approve the quote, or pick it up locally in New York.</p></div>
+   </div>
+  </div>
+  <form id="qf" novalidate>
+   <label>Name<input id="fn" name="name" required autocomplete="name"></label>
+   <label>Company<input id="fc" name="company" autocomplete="organization"></label>
+   <label>Email<input id="fe" name="email" type="email" required autocomplete="email"></label>
+   <label>Phone<input id="fp" name="phone" type="tel" autocomplete="tel"></label>
+   <label>Product<select id="fpr" name="product"></select></label>
+   <label>Quantity<input id="fq" name="quantity" placeholder="e.g. 6 supersacks"></label>
+   <label class="full">Delivery ZIP code<input id="fz" name="zip" inputmode="numeric" autocomplete="postal-code"></label>
+   <label class="full">Project details<textarea id="fd" name="details" placeholder="What are you making, and when do you need it?"></textarea></label>
+   <button class="btn-a full" type="submit">Request a quote</button>
+   <p id="ferr" class="full" style="color:var(--acc);margin:0;display:none">Please add your name and a valid email.</p>
+   <div class="sent" id="sent"><b>Your request is ready.</b> Online form delivery turns on when the site goes live. For now, copy it and email it to us.<pre id="sum"></pre><button type="button" class="btn-g" id="copy">Copy request</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq" id="faqs"></div>
+ </div>
+</section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <a class="logo" href="#top" style="color:#fff">CorkYard</a>
+   <p style="margin-top:10px;max-width:36ch">Used wine corks, ground, sorted and molded by hand in New York.</p>
+  </div>
+  <div><h3>Shop</h3><a href="#shop" data-c="Playground and outdoor">Playground and outdoor</a><a href="#shop" data-c="Craft">Craft</a><a href="#shop" data-c="Yoga and wellness">Yoga and wellness</a><a href="#shop" data-c="Winemaking">Winemaking</a></div>
+  <div><h3>Business</h3><a href="#wholesale">Wholesale</a><a href="#calculator">Granule calculator</a><a href="#process">How it's made</a></div>
+  <div><h3>Help</h3><a href="#faq">Shipping and freight</a><a href="#faq">Safety ratings</a><a href="#faq">Care</a></div>
+ </div>
+ <div class="legal">© <span id="yr"></span> CorkYard. Prices in USD.</div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <div class="dh"><h2>Your cart</h2><button class="x" id="cartClose" aria-label="Close cart">×</button></div>
+ <div class="items" id="items"></div>
+ <div class="df">
+  <div class="tot"><span>Subtotal</span><span id="sub">$0.00</span></div>
+  <p id="frt"></p>
+  <a class="btn btn-a" id="checkout" href="#" target="_blank" rel="noopener">Check out securely</a>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const STORE='https://cmbcs9-1i.myshopify.com';
+const ART={
+timber:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="112" rx="88" ry="10" fill="#14040a" opacity=".6"/><g transform="rotate(-8 100 80)"><rect x="12" y="62" width="176" height="38" rx="7" fill="url(#spk)"/><rect x="12" y="62" width="176" height="11" rx="5" fill="#e8c79e" opacity=".55"/><rect x="12" y="90" width="176" height="10" rx="5" fill="#6e4524" opacity=".5"/></g></svg>`,
+gran:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="120" rx="80" ry="9" fill="#14040a" opacity=".6"/><path d="M58 120 L66 36 Q100 26 134 36 L142 120Z" fill="#e9dccd"/><path d="M58 120 L66 36 Q80 32 92 31 L88 120Z" fill="#fff" opacity=".35"/><path d="M118 120 L134 36 L142 120Z" fill="#b8a693"/><rect x="74" y="62" width="52" height="34" rx="5" fill="#4a1023"/><text x="100" y="84" text-anchor="middle" font-family="Inter" font-weight="700" font-size="13" fill="#e8c79e">10 lb</text><path d="M30 122 Q52 92 74 122Z" fill="url(#spk)"/></svg>`,
+sack:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="124" rx="86" ry="9" fill="#14040a" opacity=".6"/><path d="M36 122 Q30 40 46 26 L154 26 Q170 40 164 122Z" fill="#ece6dd"/><path d="M130 26 L154 26 Q170 40 164 122 L138 122Z" fill="#b9b0a4"/><path d="M50 26 Q56 6 70 26M130 26 Q144 6 150 26" stroke="#ece6dd" stroke-width="7" fill="none"/><rect x="62" y="58" width="68" height="40" rx="6" fill="#4a1023"/><text x="96" y="83" text-anchor="middle" font-family="Inter" font-weight="700" font-size="14" fill="#e8c79e">160 lb</text></svg>`,
+box:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="122" rx="70" ry="8" fill="#14040a" opacity=".6"/><path d="M50 50 L100 32 L150 50 L100 68Z" fill="#d9b17f"/><path d="M50 50 L100 68 L100 122 L50 104Z" fill="#c09060"/><path d="M150 50 L100 68 L100 122 L150 104Z" fill="#9c6e42"/><path d="M75 41 L125 59" stroke="#e8c79e" stroke-width="6"/><path d="M50 50 L100 68 L150 50" fill="none" stroke="#7d532c" stroke-width="1.5"/><text x="75" y="96" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#4a1023" transform="skewY(20) translate(0 -28)">1 cu ft</text></svg>`,
+block:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="116" rx="90" ry="10" fill="#14040a" opacity=".6"/><path d="M20 70 L120 46 L182 66 L82 92Z" fill="url(#spk)"/><path d="M20 70 L82 92 L82 112 L20 90Z" fill="url(#spkd)"/><path d="M82 92 L182 66 L182 86 L82 112Z" fill="#7d532c"/><path d="M120 46 L182 66" stroke="#e8c79e" stroke-width="2"/><path d="M112 66 q14 -10 26 0 q-12 8 -26 0z" fill="#8f5f33" opacity=".7"/></svg>`,
+swing:`<svg viewBox="0 0 200 140"><path d="M60 0 L82 78 M140 0 L118 78" stroke="#a99" stroke-width="2.5"/><rect x="76" y="76" width="48" height="9" rx="4" fill="#ff5b3a"/><ellipse cx="100" cy="122" rx="86" ry="8" fill="#14040a" opacity=".6"/><path d="M22 112 L58 94 L178 94 L142 112Z" fill="url(#spk)"/><path d="M22 112 L142 112 L142 120 L22 120Z" fill="#7d532c"/><path d="M142 112 L178 94 L178 102 L142 120Z" fill="#6e4524"/></svg>`,
+yoga:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="122" rx="86" ry="9" fill="#14040a" opacity=".6"/><path d="M14 110 L80 92 L150 92 L84 110Z" fill="url(#spk)"/><rect x="100" y="52" width="76" height="58" rx="10" fill="url(#spk)"/><ellipse cx="176" cy="81" rx="15" ry="29" fill="#e8c79e"/><ellipse cx="176" cy="81" rx="10" ry="20" fill="none" stroke="#8f5f33" stroke-width="2.5"/><ellipse cx="176" cy="81" rx="5" ry="10" fill="none" stroke="#8f5f33" stroke-width="2.5"/><rect x="100" y="96" width="76" height="14" rx="7" fill="#6e4524" opacity=".45"/></svg>`,
+stop:`<svg viewBox="0 0 200 140"><ellipse cx="100" cy="122" rx="80" ry="9" fill="#14040a" opacity=".6"/>${[[40,40,0],[86,28,0],[132,44,0]].map(([x,y])=>`<g transform="translate(${x} ${y})"><rect width="30" height="80" rx="4" fill="url(#spk)"/><ellipse cx="15" cy="0" rx="15" ry="6" fill="#e8c79e"/><rect width="8" height="80" fill="#fff" opacity=".14"/></g>`).join('')}<path d="M10 118 L58 104 L66 112 L18 126Z" fill="url(#spkd)"/></svg>`
+};
+const P=[
+{id:'timber',h:'cork-landscape-timber',t:'Cork Landscape Timber',art:'timber',cat:['Playground and outdoor'],d:'A 15 lb border timber for gardens and playgrounds, molded by hand from recycled wine corks. Contains no tire rubber.',more:'Care: brush away loose dirt and wipe clean with water. Check the border regularly for wear.',warn:'Use as a garden or playground border only. It is not fall-zone or safety surfacing.',freight:1,v:[['Each',70,'48276040220870']]},
+{id:'gran',h:'cork-granules',t:'Cork Granules',art:'gran',cat:['Playground and outdoor','Craft'],d:'About 10 lb of 100% recycled wine cork granules for garden and potting mixes, terrariums, crafts and turf infill.',more:'For turf infill, follow your turf system\'s installation guidance. Keep unused granules dry in a closed bag.',v:[['1-2 mm, 10 lb bag',40,'48276049789126'],['2-5 mm, 10 lb bag',40,'48276049821894']]},
+{id:'bulk',h:'bulk-cork-granules',t:'Bulk Cork Granules',art:'sack',cat:['Wholesale','Playground and outdoor'],d:'A supersack of about 160 lb for manufacturers, landscapers, turf installers, surfacing contractors and distributors. Cork is very light, so a supersack is large by volume.',more:'For truckload and custom orders, use the wholesale form.',warn:'Not tested or rated as fall-height safety surfacing. Buyers confirm they suit their application.',freight:1,v:[['Supersack, about 160 lb',480,'48738160443590']]},
+{id:'craft',h:'cork-craft-granules',t:'Cork Craft Granules',art:'box',cat:['Craft'],d:'Fine 1-2 mm granules by the cubic foot for crafts, model scenery, terrariums, theater and film sets, fillers and DIY projects.',more:'1 cubic foot box, about 10 lb, fits a 12 × 12 × 12 in carton. Weight can vary slightly with grain packing.',v:[['1 cu ft box, about 10 lb',82.99,'48738161000646']]},
+{id:'block',h:'high-density-cork-carving-block',t:'High-Density Cork Carving Block',art:'block',cat:['Craft'],d:'A 24 × 36 × 6 in block of fine recycled cork for carving, sculpting and shaping. Naturally buoyant, so it suits decoys and fishing lures.',more:'Density about 12.5 to 17 lb per cubic foot. Weight about 44 lb. Also used for architectural and scale models, theatrical props and sculpture.',freight:1,v:[['24 × 36 × 6 in',277.2,'48738161623238']]},
+{id:'swing',h:'cork-swing-mat',t:'Cork Swing Mat',art:'swing',cat:['Playground and outdoor'],d:'A wear mat for under swings and at slide exits that cuts down on worn spots and scattered surfacing. For residential use.',more:'Care: brush away loose dirt and rinse with water.',warn:'A wear mat only. It has not been tested or rated as fall-height safety surfacing.',v:[['Standard',140,'48738162868422']]},
+{id:'yoga',h:'cork-yoga-mat',t:'Cork Yoga Mat',art:'yoga',cat:['Yoga and wellness'],d:'A yoga mat made in New York from recycled wine cork granules bonded together. Every mat\'s color and grain are a little different.',more:'Care: wipe with a damp cloth and let it dry fully before rolling it up. Store it out of direct sun.',v:[['Each',70,'48738163884230']]},
+{id:'stop',h:'straight-cork-stoppers',t:'Straight Cork Stoppers',art:'stop',cat:['Winemaking'],d:'Full-length straight corks for cork-finish wine bottles, inserted with a corker. #9 is the standard size for 750 mL bottles.',more:'#8: 7/8 in × 1-3/4 in. #9: 15/16 in × 1-3/4 in. #10: for bottles with wider necks. Need more? Use the wholesale form.',v:['8','9','10'].flatMap((s,i)=>[[100,15.99],[200,31.99],[300,47.99]].map(([n,p],j)=>[`#${s}, bag of ${n}`,p,[['48822054518982','49975768285382','49975768318150'],['48822054584518','49975768350918','49975768383686'],['48822054650054','49975768416454','49975768449222']][i][j]]))}
+];
+const CATS=['All','Playground and outdoor','Craft','Yoga and wellness','Winemaking','Wholesale'];
+const $=i=>document.getElementById(i);
+const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='All';
+
+/* hero granule dots */
+{let s=7,r=()=>(s=(s*9301+49297)%233280)/233280,o='';const cs=['#c9925a','#e8c79e','#8f5f33'];
+for(let k=0;k<70;k++){const x=180+r()*210,y=300+r()*52;o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5+r()*3).toFixed(1)}" fill="${cs[k%3]}"/>`}
+$('dots').innerHTML=o}
+
+/* categories */
+$('cats').insertAdjacentHTML('beforeend',CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join(''));
+const setCat=c=>{cat=c;document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));render()};
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setCat(b.dataset.c)});
+document.querySelectorAll('footer [data-c]').forEach(a=>a.addEventListener('click',()=>setCat(a.dataset.c)));
+
+/* shop */
+function render(){
+ const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
+ let L=P.filter(p=>(cat==='All'||p.cat.includes(cat))&&(!q||(p.t+' '+p.d+' '+p.cat.join(' ')).toLowerCase().includes(q)));
+ if(s!=='f')L=[...L].sort((a,b)=>(a.v[0][1]-b.v[0][1])*(s==='lo'?1:-1));
+ $('grid').innerHTML=L.length?L.map(p=>{
+  const lo=Math.min(...p.v.map(v=>v[1])),hi=Math.max(...p.v.map(v=>v[1]));
+  return `<article class="card"><div class="art" aria-hidden="true">${ART[p.art]}</div><div class="body">
+  <div class="tags">${p.cat.map(c=>`<span class="tag">${c}</span>`).join('')}${p.freight?'<span class="tag f">Ships by freight</span>':''}</div>
+  <h3>${p.t}</h3><div class="price">${lo===hi?money(lo):money(lo)+' <small>to '+money(hi)+'</small>'}</div>
+  <p>${p.d}</p>
+  <details><summary>Details and care</summary><div>${p.more}</div></details>
+  ${p.warn?`<p class="warn">${p.warn}</p>`:''}
+  <div class="buy">
+   ${p.v.length>1?`<select id="v-${p.id}" aria-label="Option for ${p.t}">${p.v.map((v,i)=>`<option value="${i}">${v[0]} · ${money(v[1])}</option>`).join('')}</select>`:`<span style="align-self:center;font-size:14px;color:var(--soft)">${p.v[0][0]}</span>`}
+   <input id="n-${p.id}" type="number" min="1" value="1" aria-label="Quantity of ${p.t}">
+   <button class="btn-a" data-add="${p.id}">Add to cart</button>
+  </div></div></article>`}).join(''):'<p class="empty">No products match that search.</p>';
+}
+$('q').addEventListener('input',render);$('sort').addEventListener('change',render);
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const p=P.find(x=>x.id===b.dataset.add);
+ const vi=+($('v-'+p.id)?.value||0),n=Math.max(1,parseInt($('n-'+p.id).value)||1);add(p.id,vi,n)});
+
+/* cart */
+let cart=[];try{cart=JSON.parse(localStorage.getItem('cy-cart')||'[]').filter(c=>P.find(p=>p.id===c.p&&p.v[c.v]))}catch(e){}
+const save=()=>{try{localStorage.setItem('cy-cart',JSON.stringify(cart))}catch(e){}};
+function add(pid,vi,n){const f=cart.find(c=>c.p===pid&&c.v===vi);f?f.n+=n:cart.push({p:pid,v:vi,n});save();drawCart();toast(`Added ${n} × ${P.find(p=>p.id===pid).t}`)}
+function drawCart(){
+ const rows=cart.map((c,i)=>{const p=P.find(x=>x.id===c.p),v=p.v[c.v];return{c,i,p,v}});
+ $('count').textContent=cart.reduce((a,c)=>a+c.n,0);
+ $('items').innerHTML=rows.length?rows.map(({c,i,p,v})=>`<div class="it"><div class="mini" aria-hidden="true">${ART[p.art]}</div><div><b>${p.t}</b><span>${v[0]} · ${money(v[1])}</span></div>
+ <div class="q"><button data-d="${i}" aria-label="One less">−</button><output>${c.n}</output><button data-u="${i}" aria-label="One more">+</button></div></div>`).join(''):'<p class="empty">Your cart is empty.</p>';
+ $('sub').textContent=money(rows.reduce((a,r)=>a+r.v[1]*r.c.n,0));
+ $('frt').textContent=rows.some(r=>r.p.freight)?'Some items ship by pallet freight. Choose freight at checkout and we email a quote within 2 business days, or choose local pickup in New York.':'Shipping is calculated at checkout.';
+ const ck=$('checkout');ck.href=rows.length?`${STORE}/cart/${rows.map(r=>r.v[2]+':'+r.c.n).join(',')}`:'#';ck.style.opacity=rows.length?1:.5;ck.setAttribute('aria-disabled',!rows.length);
+}
+$('items').addEventListener('click',e=>{const d=e.target.dataset;if(d.u!=null)cart[d.u].n++;else if(d.d!=null){cart[d.d].n--;if(!cart[d.d].n)cart.splice(d.d,1)}else return;save();drawCart()});
+$('checkout').addEventListener('click',e=>{if(!cart.length)e.preventDefault()});
+const open=o=>document.body.classList.toggle('open',o);
+$('cartOpen').onclick=()=>open(true);$('cartClose').onclick=$('scrim').onclick=()=>open(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
+let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* calculator */
+let best=null;
+function calc(){
+ const L=+$('cl').value||0,W=+$('cw').value||0,D=+$('cd').value||0,x=+$('cx').value;
+ const cf=L*W*D/12*(1+x),lb=cf*10,g=$('cg').value;
+ $('vol').innerHTML=`${cf.toFixed(1)}<small>cubic feet</small>`;
+ $('wt').textContent=`About ${Math.round(lb).toLocaleString()} lb of ${g} granules for ${(L*W).toLocaleString()} sq ft at ${D} in deep.`;
+ const bags=Math.ceil(lb/10),sacks=Math.ceil(lb/160);
+ const ms=Math.floor(lb/160),mb=Math.ceil((lb-ms*160)/10);
+ const O=[
+  {k:'bags',n:`${bags} × 10 lb bags`,s:`Cork Granules, ${g}`,c:bags*40,items:[['gran',g==='1-2 mm'?0:1,bags]]},
+  {k:'sacks',n:`${sacks} × supersack`,s:'Bulk Cork Granules, ships by freight',c:sacks*480,items:[['bulk',0,sacks]]}];
+ if(ms>0&&mb>0)O.push({k:'mix',n:`${ms} supersack + ${mb} bags`,s:'Mix to avoid leftovers',c:ms*480+mb*40,items:[['bulk',0,ms],['gran',g==='1-2 mm'?0:1,mb]]});
+ const V=O.filter(o=>o.c>0);best=V.length?V.reduce((a,b)=>b.c<a.c?b:a):null;const mx=Math.max(...V.map(o=>o.c),1);
+ $('opts').innerHTML=V.length?V.map(o=>`<div class="opt${o===best?' best':''}"><div><b>${o.n}</b><br><span>${o.s}${o===best?' · lowest cost':''}</span></div><div class="c">${money(o.c)}</div><div class="bar"><i style="width:${(o.c/mx*100).toFixed(0)}%"></i></div></div>`).join(''):'<p class="note">Enter a size to see options.</p>';
+ $('calcAdd').disabled=!best;$('calcAdd').style.opacity=best?1:.5;
+}
+['cl','cw','cd','cg','cx'].forEach(i=>$(i).addEventListener('input',calc));
+$('calcAdd').onclick=()=>{if(!best)return;best.items.forEach(([p,v,n])=>{const f=cart.find(c=>c.p===p&&c.v===v);f?f.n+=n:cart.push({p,v,n})});save();drawCart();toast('Added to cart: '+best.n);open(true)};
+
+/* process */
+const S=[
+ ['Collected','Used corks come in from wineries, restaurants and a cork recycling nonprofit.','<circle cx="35" cy="35" r="35" fill="#4a1023"/><path d="M27 14h16l-2 10c6 4 8 10 8 16v20H21V40c0-6 2-12 8-16z" fill="#7a2540"/><rect x="29" y="6" width="12" height="14" rx="3" fill="url(#spk)"/>'],
+ ['Ground','Corks are ground down into granules in our shop.','<circle cx="35" cy="35" r="35" fill="#4a1023"/><circle cx="27" cy="35" r="13" fill="#c9925a"/><circle cx="45" cy="35" r="13" fill="#8f5f33"/><circle cx="27" cy="35" r="4" fill="#4a1023"/><circle cx="45" cy="35" r="4" fill="#4a1023"/>'],
+ ['Sorted','Granules are sorted by size, from fine 1-2 mm up to 2-5 mm.','<circle cx="35" cy="35" r="35" fill="#4a1023"/><path d="M14 26h42l-8 10H22z" fill="#e8c79e"/><g fill="#c9925a"><circle cx="24" cy="46" r="2"/><circle cx="32" cy="50" r="3"/><circle cx="40" cy="45" r="2"/><circle cx="47" cy="51" r="3.5"/></g>'],
+ ['Molded by hand','We bond and mold the cork into timbers, mats and blocks, or bag it as granules.','<circle cx="35" cy="35" r="35" fill="#4a1023"/><rect x="14" y="28" width="42" height="18" rx="4" fill="url(#spk)"/><rect x="14" y="28" width="42" height="6" rx="3" fill="#e8c79e" opacity=".6"/>']
+];
+$('steps').innerHTML=S.map(([h,p,g])=>`<div class="step"><svg viewBox="0 0 70 70" aria-hidden="true">${g}</svg><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+/* faq */
+const F=[
+ ['How does freight shipping work?','Timbers, supersacks and carving blocks ship by pallet freight. Choose freight at checkout and we email you a freight quote within 2 business days. Your order ships once you approve it.'],
+ ['Can I pick up my order?','Yes. Freight items can be picked up locally in New York. Choose local pickup at checkout.'],
+ ['Is cork safety surfacing for playgrounds?','No. Our granules, timbers and swing mats have not been tested or rated as fall-height safety surfacing. Timbers are borders, and swing mats are wear mats. Buyers confirm products suit their application.'],
+ ['Why does my cork look different from the photo?','Cork is a natural material, so color and grain vary from batch to batch and piece to piece.'],
+ ['Which stopper fits a standard wine bottle?','#9 (15/16 in × 1-3/4 in) is the standard size for 750 mL wine bottles. #8 is slightly narrower, and #10 is for bottles with wider necks.'],
+ ['Do you sell truckloads or custom orders?','Yes. Send the wholesale form with what you need and your delivery ZIP code, and we will quote it.']
+];
+$('faqs').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
+
+/* wholesale form */
+$('fpr').innerHTML=P.map(p=>`<option>${esc(p.t)}</option>`).join('')+'<option>Custom order</option>';
+$('qf').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('fn').value.trim(),em=$('fe').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(em)){$('ferr').style.display='block';return}$('ferr').style.display='none';
+ const t=[['Name',n],['Company',$('fc').value],['Email',em],['Phone',$('fp').value],['Product',$('fpr').value],['Quantity',$('fq').value],['Delivery ZIP',$('fz').value],['Details',$('fd').value]].filter(r=>r[1].trim()).map(r=>r[0]+': '+r[1].trim()).join('\n');
+ $('sum').textContent='Wholesale quote request\n\n'+t;$('sent').style.display='block'});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sum').textContent);toast('Request copied')}catch(e){toast('Select the text to copy it')}};
+
+$('yr').textContent=new Date().getFullYear();
+render();drawCart();calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
